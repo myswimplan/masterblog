@@ -1,0 +1,1 @@
+"""Data layer of the blog: data model and persistence."""

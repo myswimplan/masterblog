@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>New Post</title>
+</head>
+<body>
+  <h1>Create new Post</h1>
+  <form method="post" action="{{ url_for('add') }}">
+    <p>
+      <label for="author">Autor</label><br>
+      <input type="text" id="author" name="author" required>
+    </p>
+    <p>
+      <label for="title">Title</label><br>
+      <input type="text" id="title" name="title" required>
+    </p>
+    <p>
+      <label for="content">Content</label><br>
+      <textarea id="content" name="content" rows="8" cols="50" required></textarea>
+    </p>
+    <button type="submit">Save</button>
+  </form>
+  <p><a href="{{ url_for('index') }}">Back to home</a></p>
+</body>
+</html>
