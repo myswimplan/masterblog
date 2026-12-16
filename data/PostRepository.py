@@ -30,6 +30,20 @@ class PostRepository:
         with self.path.open(encoding="utf-8") as f:
             return [BlogPost(**d) for d in json.load(f)]
 
+    def get_by_id(self, post_id: int) -> BlogPost | None:
+        """Return the post with the given ID.
+
+        Args:
+            post_id: ID of the post to look up.
+
+        Returns:
+            The post, or None if the ID does not exist.
+        """
+        for post in self.get_all():
+            if post.id == post_id:
+                return post
+        return None
+
     def add(self, author: str, title: str, content: str) -> BlogPost:
         """Create a post with a new ID and save it.
 
@@ -49,6 +63,33 @@ class PostRepository:
         posts.append(post)
         self._save(posts)
         return post
+
+    def update(
+        self, post_id: int, author: str, title: str, content: str
+    ) -> bool:
+        """Overwrite author, title and content of an existing post.
+
+        The ID stays the same.
+
+        Args:
+            post_id: ID of the post to change.
+            author: New name of the author.
+            title: New title of the post.
+            content: New text of the post.
+
+        Returns:
+            True if the post was updated, False if the ID does not
+            exist.
+        """
+        posts = self.get_all()
+        for post in posts:
+            if post.id == post_id:
+                post.author = author
+                post.title = title
+                post.content = content
+                self._save(posts)
+                return True
+        return False
 
     def delete(self, post_id: int) -> bool:
         """Delete the post with the given ID.
