@@ -34,6 +34,13 @@ def add():
 
     return render_template('add.html')
 
+@app.route('/delete/<int:post_id>')
+def delete(post_id):
+    """Delete the post with the given ID, then show the home page."""
+    # An unknown ID (e.g. after a page reload) is ignored on purpose.
+    repo.delete(post_id)
+    return redirect(url_for('index'))
+
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5000, debug=True)
